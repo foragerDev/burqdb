@@ -1,7 +1,11 @@
+use crate::storage::cache_manager::CacheManager;
+
 
 
 pub struct BTree {
     // pub root_node: Option<Box<BTreeNode>>,
+
+    cache_manager: CacheManager,
 }
 
 
