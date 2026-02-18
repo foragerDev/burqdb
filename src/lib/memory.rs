@@ -1,3 +1,5 @@
+use std::convert::From;
+
 pub struct Frame {
     mem: Box<[u8]>,
 }
@@ -8,11 +10,16 @@ impl Frame {
             mem: vec![0; page_size].into_boxed_slice(),
         }
     }
-
-    pub fn from_bytes(buffer: Box<[u8]>) -> Self {
-        Frame { mem: buffer }
-    }
 }
+
+
+impl From<Box<[u8]>> for Frame {
+    fn from(data: Box<[u8]>) -> Self {
+        Self {
+            mem: data
+        }
+    }
+} 
 
 static MAGIC_STR: &str = "burqdb";
 // Other details will be added later

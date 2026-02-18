@@ -11,7 +11,10 @@ pub struct BTree {
 
 impl BTree {
     pub fn new() -> Self {
-        BTree {}
+        
+        BTree {
+            
+        }
     }
 
     pub fn load(path: &str) -> Self {

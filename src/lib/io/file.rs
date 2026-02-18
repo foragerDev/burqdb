@@ -1,18 +1,15 @@
 use crate::memory::{DBHeader, Frame};
 use anyhow::{self, Result};
 use std::fs::File as OsFile;
-use std::io::Write;
-use std::io::{Read, Seek};
 use std::os::unix::fs::FileExt;
 use std::sync::{Arc, Mutex};
-use std::{cell::RefCell, rc::Rc};
 
 const PAGE_SIZE: usize = 4096;
 
 pub struct DbFile {
     // Later we will add configurations, for now let's do simple thing
     pub file: Arc<OsFile>,
-    forced_sync: bool,
+    pub forced_sync: bool,
     sync_lock: Mutex<()>,
 }
 
@@ -31,7 +28,7 @@ impl DbFile {
         let mut buffer = vec![0u8; PAGE_SIZE as usize];
         self.file.read_at(&mut buffer, offset)?;
 
-        Ok(Frame::from_bytes(buffer.into_boxed_slice()))
+        Ok(Frame::from(buffer.into_boxed_slice()))
     }
 
     pub fn write_page(&self, page_id: usize, data: Box<[u8]>) -> Result<()> {
@@ -42,11 +39,25 @@ impl DbFile {
 
         self.file.write_at(&data, offset)?;
 
+        self.sync()?;
+
+        Ok(())
+    }
+
+
+    pub fn sync(&self) -> Result<()>{
         if self.forced_sync {
-            let _g = self.sync_lock.lock().unwrap();
+            let _g = self. sync_lock.lock().unwrap();
             self.file.sync_all()?;
         }
 
         Ok(())
     }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+
 }

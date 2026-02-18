@@ -2,8 +2,6 @@ use crate::{io::file::DbFile, storage::slotted_page::SlottedPage};
 use std::{collections::HashMap, sync::Arc};
 
 
-
-
 trait CacheStrategy {
     fn get_page(&self, page_id: u64);
     fn put_page(&self, page_id: u64, data: Vec<u8>);
